@@ -489,6 +489,23 @@ section{
   background:#7dffa0;
 }
 .btn-enter:active{transform:translateY(0);}
+.reg-cta-wrap{
+  text-align:center;
+  margin:0 0 48px;
+}
+.reg-cta-btn{
+  display:inline-block;
+  text-decoration:none;
+}
+.reg-open-badge{
+  cursor:pointer;
+  text-decoration:none;
+  transition:.25s;
+}
+.reg-open-badge:hover{
+  background:#7dffa0;
+  box-shadow:0 0 20px rgba(0,255,65,.6);
+}
 
 .hero-scroll-cue{
   position:absolute;bottom:18px;left:50%;
@@ -654,6 +671,14 @@ section{
   color:var(--text-faint);
   margin-bottom:6px;
 }
+.timeline-tag .date-highlight{
+  font-family:var(--font-display);
+  font-size:1.15rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  color:var(--green);
+  text-shadow:0 0 12px var(--green-glow, rgba(0,255,65,.55));
+}
 .timeline-title{
   font-family:var(--font-display);
   font-size:1.25rem;
@@ -807,6 +832,15 @@ section{
   letter-spacing:.2em;
   margin-bottom:18px;
 }
+.workshop-subtitle{
+  font-family:var(--font-mono);
+  font-size:.9rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--green);
+  margin-top:14px;
+  margin-bottom:36px;
+}
 .workshop-card h3{
   font-family:var(--font-display);
   font-size:1.02rem;
@@ -892,8 +926,10 @@ section{
    ============================================================ */
 .contact-grid{
   display:grid;
-  grid-template-columns:1fr 1fr;
+  grid-template-columns:1fr;
   gap:50px;
+  max-width:620px;
+  margin:0 auto;
 }
 .contact-panel{
   border:1px solid var(--border-glow);
@@ -908,16 +944,18 @@ section{
   letter-spacing:.04em;
 }
 .contact-line{
-  display:flex;
-  justify-content:space-between;
+  display:grid;
+  grid-template-columns:120px 1fr;
+  align-items:baseline;
+  gap:20px;
   padding:14px 0;
   border-bottom:1px dashed rgba(0,255,65,.2);
   font-family:var(--font-mono);
   font-size:.88rem;
 }
 .contact-line:last-child{border-bottom:none;}
-.contact-line .k{color:var(--text-faint);letter-spacing:.1em;}
-.contact-line .v{color:var(--text-soft);}
+.contact-line .k{color:var(--text-faint);letter-spacing:.1em;white-space:nowrap;}
+.contact-line .v{color:var(--text-soft);text-align:right;word-break:break-word;}
 .contact-line a.v:hover{color:var(--green);}
 
 .social-row{
@@ -993,6 +1031,40 @@ footer span{color:var(--green);}
 /* ============================================================
    REGISTRATION COUNTDOWN (inside reg section)
    ============================================================ */
+.reg-year-display{
+  background:linear-gradient(135deg,rgba(0,20,10,.7),rgba(0,5,2,.8));
+  border:1px solid var(--green-dim);
+  padding:36px 40px;
+  margin-bottom:50px;
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  box-shadow:0 0 40px rgba(0,255,65,.06) inset;
+}
+.reg-year-display::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--green),transparent);
+  box-shadow:0 0 12px var(--green);
+}
+.reg-year-label{
+  display:block;
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  letter-spacing:.35em;
+  color:var(--text-faint);
+  margin-bottom:14px;
+}
+.reg-year{
+  display:block;
+  font-family:var(--font-display);
+  font-size:clamp(3.4rem,10vw,5.5rem);
+  font-weight:900;
+  line-height:1;
+  color:transparent;
+  -webkit-text-stroke:2px var(--green);
+  letter-spacing:.08em;
+  text-shadow:0 0 30px rgba(0,255,65,.25);
+}
 .reg-countdown{
   background:linear-gradient(135deg,rgba(0,20,10,.7),rgba(0,5,2,.8));
   border:1px solid var(--green-dim);
@@ -1400,6 +1472,31 @@ section > *{position:relative;z-index:1;}
   border-color:rgba(0,255,65,.5);
   opacity:.6;
 }
+.btn-download.active{
+  color:var(--green);
+  border:1px solid var(--green);
+  cursor:pointer;
+  opacity:1;
+  box-shadow:0 0 14px rgba(0,255,65,.18);
+}
+.btn-download.active:hover{
+  background:var(--green);
+  color:#001a0d;
+  opacity:1;
+  border-color:var(--green);
+  box-shadow:0 0 22px rgba(0,255,65,.5);
+}
+.rulebook-btns{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-top:18px;
+}
+.rulebook-btns .btn-download{
+  margin-top:0;
+  width:100%;
+  text-align:center;
+}
 
 /* ============================================================
    PRIZE POOL — PODIUM STYLE (SLRC-inspired)
@@ -1485,11 +1582,13 @@ section > *{position:relative;z-index:1;}
   50%    {text-shadow:0 0 50px var(--gold-glow), 0 0 100px rgba(255,215,0,.4);}
 }
 .prize-total-strip .pts-sub{
-  font-family:var(--font-mono);
-  font-size:.62rem;
-  letter-spacing:.2em;
-  color:var(--text-faint);
-  margin-top:8px;
+  font-family:var(--font-display);
+  font-size:clamp(1rem,2.4vw,1.4rem);
+  font-weight:700;
+  letter-spacing:.06em;
+  color:var(--green);
+  text-shadow:0 0 14px var(--green-glow, rgba(0,255,65,.55));
+  margin-top:14px;
   display:block;
 }
 
@@ -2294,7 +2393,7 @@ footer{
       <span class="org-names">
         <span>IMechE KDU Student Chapter</span>
         <span class="org-divider">×</span>
-        <span>ERIC</span>
+        <span>ERIC KDU</span>
       </span>
       <span class="org-sub">Faculty of Engineering — General Sir John Kotelawala Defence University</span>
     </div>
@@ -2336,48 +2435,7 @@ footer{
     <h2 class="section-title reveal">EVENT <span>TIMELINE</span></h2>
     <div class="section-rule reveal"></div>
 
-    <div class="timeline-year reveal">2026</div>
-
-    <div class="timeline-track">
-      <div class="timeline-item reveal">
-        <div class="timeline-node"></div>
-        <div class="timeline-tag">PHASE 01 // STATUS: ACTIVE</div>
-        <div class="timeline-title">Register Now</div>
-        <div class="timeline-desc">Website &amp; Rule Book Reveal — Registration is now opening. Visit the Registration section to secure your slot in ROSCO 2026.</div>
-        <span class="coming-soon-badge" style="font-size:.6rem;padding:4px 10px;margin-top:12px;display:inline-block;">REGISTRATION OPENING</span>
-      </div>
-      <div class="timeline-item reveal">
-        <div class="timeline-node"></div>
-        <div class="timeline-tag">PHASE 02 // DATE: TBA</div>
-        <div class="timeline-title">Workshop 01</div>
-        <div class="timeline-desc">Fundamentals of Competitive Robotics — an introductory training module covering the core principles, concepts and skills teams need to compete. Date and further details to be announced. Stay tuned to our channels for updates.</div>
-      </div>
-      <div class="timeline-item reveal">
-        <div class="timeline-node"></div>
-        <div class="timeline-tag">PHASE 03 // DATE: TBA</div>
-        <div class="timeline-title">Workshop 02</div>
-        <div class="timeline-desc">Advanced technical workshop covering specialized topics. Details will be released after Workshop 01.</div>
-      </div>
-      <div class="timeline-item final reveal">
-        <div class="timeline-node"></div>
-        <div class="timeline-tag">PHASE 04 // DATE: TBA</div>
-        <div class="timeline-title">Robotics Showdown Grand Finale</div>
-        <div class="timeline-desc">The main event. Competing units battle for the ROSCO 2026 championship title. Venue and date to be announced.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     REGISTRATION
-     ============================================================ -->
-<section id="registration">
-  <div class="section-inner">
-    <div class="eyebrow reveal">ENLIST // 03</div>
-    <h2 class="section-title reveal"><span>REGISTRATION</span></h2>
-    <div class="section-rule reveal"></div>
-
-    <!-- COUNTDOWN embedded in Registration — most logical anchor -->
+    <!-- COUNTDOWN — moved here, replaces the 2026 year display -->
     <div class="reg-countdown reveal">
       <div class="reg-countdown-label">
         <span class="cs-pulse"></span>
@@ -2404,6 +2462,50 @@ footer{
       </div>
     </div>
 
+    <div class="timeline-track">
+      <div class="timeline-item reveal">
+        <div class="timeline-node"></div>
+        <div class="timeline-tag">PHASE 01 // STATUS: ACTIVE</div>
+        <div class="timeline-title">Register Now</div>
+        <div class="timeline-desc">Website &amp; Rule Book Reveal — Registration is now opening. Visit the Registration section to secure your slot in ROSCO 2026.</div>
+        <span class="coming-soon-badge" style="font-size:.6rem;padding:4px 10px;margin-top:12px;display:inline-block;">REGISTRATION OPENING</span>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-node"></div>
+        <div class="timeline-tag">PHASE 02 // DATE: TBA</div>
+        <div class="timeline-title">Workshop 01</div>
+        <div class="timeline-desc">Fundamentals of Competitive Robotics — an introductory training module covering the core principles, concepts and skills teams need to compete. Date and further details to be announced. Stay tuned to our channels for updates.</div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-node"></div>
+        <div class="timeline-tag">PHASE 03 // DATE: TBA</div>
+        <div class="timeline-title">Workshop 02</div>
+        <div class="timeline-desc">Advanced technical workshop covering specialized topics. Details will be released after Workshop 01.</div>
+      </div>
+      <div class="timeline-item final reveal">
+        <div class="timeline-node"></div>
+        <div class="timeline-tag">PHASE 04 // DATE: <span class="date-highlight">15 AUG 2026</span></div>
+        <div class="timeline-title">Robotics Showdown Grand Finale</div>
+        <div class="timeline-desc">The main event. Competing units battle for the ROSCO 2026 championship title on 15th August 2026. Venue to be announced.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     REGISTRATION
+     ============================================================ -->
+<section id="registration">
+  <div class="section-inner">
+    <div class="eyebrow reveal">ENLIST // 03</div>
+    <h2 class="section-title reveal"><span>REGISTRATION</span></h2>
+    <div class="section-rule reveal"></div>
+
+    <!-- Registration CTA button -->
+    <div class="reg-cta-wrap reveal">
+      <a class="btn-enter reg-cta-btn" href="https://forms.gle/RuT9TJnQJj11LpeS6" target="_blank" rel="noopener">REGISTER NOW</a>
+    </div>
+
     <div class="reg-grid">
       <!-- Card 1 — Registration Period -->
       <div class="reg-card reveal">
@@ -2417,7 +2519,7 @@ footer{
         <div class="reg-card-tag">MODULE.01</div>
         <h3>REGISTRATION PERIOD</h3>
         <p>Open registration window for all inter-university teams. Slots are limited — secure your place early.</p>
-        <span class="coming-soon-badge">COMING SOON</span>
+        <a class="coming-soon-badge reg-open-badge" href="https://forms.gle/RuT9TJnQJj11LpeS6" target="_blank" rel="noopener">REGISTER NOW →</a>
       </div>
 
       <!-- Card 2 — Team Requirements -->
@@ -2450,7 +2552,11 @@ footer{
         <div class="reg-card-tag">MODULE.03</div>
         <h3>RULE BOOK DOWNLOAD</h3>
         <p>The official ROSCO 2026 Rule Book contains all technical specifications, competition rules and judging criteria.</p>
-        <div><a class="btn-download">⬇ DOWNLOAD RULE BOOK</a></div>
+        <div class="rulebook-btns">
+          <a class="btn-download active" href="https://drive.google.com/file/d/1MhJPg5Kqm4v12XX6ycQHNgY-7CNZbAJ0/view?usp=drive_link" target="_blank" rel="noopener">⬇ RULE BOOK</a>
+          <a class="btn-download">⬇ SERVER RULE BOOK</a>
+          <a class="btn-download">⬇ SERVER FILES</a>
+        </div>
         <span class="coming-soon-badge">COMING SOON</span>
       </div>
     </div>
@@ -2466,21 +2572,21 @@ footer{
 
   <!-- Floating military HUD glyphs -->
   <div class="prize-hud-glyph" style="top:12%;left:3%;animation-delay:0s;">  SYS.PRIZE.POOL // CLASSIFIED </div>
-  <div class="prize-hud-glyph" style="top:55%;left:80%;animation-delay:3s;">  UNIT.REWARD.STATUS: TBA </div>
+  <div class="prize-hud-glyph" style="top:55%;left:80%;animation-delay:3s;">  UNIT.REWARD.STATUS: ACTIVE </div>
   <div class="prize-hud-glyph" style="top:78%;left:5%;animation-delay:7s;">  [ AWARD.PROTOCOL.ACTIVE ] </div>
-  <div class="prize-hud-glyph" style="top:22%;left:68%;animation-delay:11s;">  CACHE.PRIZE.DATA: PENDING </div>
+  <div class="prize-hud-glyph" style="top:22%;left:68%;animation-delay:11s;">  CACHE.PRIZE.DATA: LOADED </div>
 
   <div class="section-inner" style="position:relative;z-index:2;">
     <div class="eyebrow reveal">REWARDS // 04</div>
     <h2 class="section-title reveal">PRIZE <span>POOL</span></h2>
     <div class="section-rule reveal"></div>
-    <p class="prize-subtitle reveal">// Cash prizes will be announced soon.</p>
+    <p class="prize-subtitle reveal">// Cash prizes for the top three teams — plus complementary prizes for participants.</p>
 
     <!-- Grand Total Strip -->
     <div class="prize-total-strip reveal">
       <div class="pts-label">TOTAL PRIZE POOL</div>
-      <span class="pts-amount">TBA</span>
-      <span class="pts-sub">// Announced Soon</span>
+      <span class="pts-amount">Rs. 300,000</span>
+      <span class="pts-sub">Complementary prizes will also be awarded</span>
     </div>
 
     <!-- PODIUM CARDS — 2nd | 1st | 3rd (visual podium order) -->
@@ -2498,7 +2604,7 @@ footer{
         <span class="podium-rank-num">2</span>
         <span class="podium-rank-suffix">ND</span>
         <span class="podium-currency">Rs.</span>
-        <span class="podium-amount">TBA</span>
+        <span class="podium-amount">70,000</span>
       </div>
 
       <!-- 1ST PLACE — center, tallest -->
@@ -2514,7 +2620,7 @@ footer{
         <span class="podium-rank-num">1</span>
         <span class="podium-rank-suffix">ST</span>
         <span class="podium-currency">Rs.</span>
-        <span class="podium-amount">TBA</span>
+        <span class="podium-amount">110,000</span>
       </div>
 
       <!-- 3RD PLACE — right, shortest -->
@@ -2529,7 +2635,7 @@ footer{
         <span class="podium-rank-num">3</span>
         <span class="podium-rank-suffix">RD</span>
         <span class="podium-currency">Rs.</span>
-        <span class="podium-amount">TBA</span>
+        <span class="podium-amount">40,000</span>
       </div>
 
     </div><!-- end prize-podium -->
@@ -2552,31 +2658,28 @@ footer{
     <div class="eyebrow reveal">TRAINING MODULES // 05</div>
     <h2 class="section-title reveal">WORKSHOPS</h2>
     <div class="section-rule reveal"></div>
+    <p class="workshop-subtitle reveal">Topics Covered</p>
 
     <div class="workshop-grid">
       <div class="workshop-card reveal">
         <div class="workshop-num">MOD.01</div>
         <h3>ROBOT DESIGN</h3>
         <p>Chassis architecture, mechanical layout, and structural engineering fundamentals.</p>
-        <div class="workshop-bar"></div>
       </div>
       <div class="workshop-card reveal">
         <div class="workshop-num">MOD.02</div>
         <h3>PROGRAMMING</h3>
         <p>Firmware logic, embedded systems, and real-time control software.</p>
-        <div class="workshop-bar"></div>
       </div>
       <div class="workshop-card reveal">
         <div class="workshop-num">MOD.03</div>
         <h3>AI &amp; COMPUTER VISION</h3>
         <p>Perception models, object detection, and autonomous decision pipelines.</p>
-        <div class="workshop-bar"></div>
       </div>
       <div class="workshop-card reveal">
         <div class="workshop-num">MOD.04</div>
         <h3>CONTROL SYSTEMS</h3>
         <p>Sensor feedback loops, actuation, and precision motion control.</p>
-        <div class="workshop-bar"></div>
       </div>
     </div>
   </div>
@@ -2739,23 +2842,23 @@ footer{
 
         <div class="contact-line">
           <span class="k">CONTACT 01</span>
-          <span class="v">Organizer Contact Person 01</span>
+          <span class="v">K.R.P.G. Jayawardhana</span>
         </div>
         <div class="contact-line">
           <span class="k">PHONE 01</span>
-          <span class="v" style="color:var(--text-faint);">Coming Soon</span>
+          <a class="v" href="tel:+94716212556">+94 71 621 2556</a>
         </div>
         <div class="contact-line">
           <span class="k">CONTACT 02</span>
-          <span class="v">Organizer Contact Person 02</span>
+          <span class="v">Thimira Kumarage</span>
         </div>
         <div class="contact-line">
           <span class="k">PHONE 02</span>
-          <span class="v" style="color:var(--text-faint);">Coming Soon</span>
+          <a class="v" href="tel:+94778399953">+94 77 839 9953</a>
         </div>
         <div class="contact-line">
           <span class="k">EMAIL</span>
-          <a class="v" href="mailto:rosco.kdu@gmail.com">rosco.kdu@gmail.com</a>
+          <a class="v" href="mailto:imechekdu@gmail.com">imechekdu@gmail.com</a>
         </div>
         <div class="contact-line">
           <span class="k">HQ</span>
@@ -2765,22 +2868,7 @@ footer{
           <span class="k">STATUS</span>
           <span class="v" style="color:var(--green);">ONLINE</span>
         </div>
-
-        <div class="social-row">
-          <a class="social-pill" href="https://chat.whatsapp.com/EeddBuLHk2sJDRyNmLyRi0" target="_blank" rel="noopener">WHATSAPP</a>
-          <a class="social-pill" href="https://www.facebook.com/share/1DMaMW4xvo/?mibextid=wwXIfr" target="_blank" rel="noopener">FACEBOOK</a>
-          <a class="social-pill" href="https://www.instagram.com/imeche_kdu?igsh=MXF6OXVlMXMybzBnag==" target="_blank" rel="noopener">INSTAGRAM</a>
-        </div>
       </div>
-
-      <form class="contact-panel contact-form reveal" id="contact-form">
-        <h3>TRANSMIT MESSAGE</h3>
-        <input type="text" placeholder="YOUR NAME / CALLSIGN" required>
-        <input type="email" placeholder="EMAIL ADDRESS" required>
-        <input type="text" placeholder="SUBJECT">
-        <textarea rows="4" placeholder="MESSAGE PAYLOAD" required></textarea>
-        <button type="submit">SEND TRANSMISSION</button>
-      </form>
     </div>
   </div>
 </section>
@@ -3125,12 +3213,14 @@ document.getElementById('enter-btn').addEventListener('click', ()=>{
    ============================================================ */
 (function(){
   // *** EDIT THIS DATE to set the actual event date ***
-  const EVENT_DATE = new Date('2026-12-31T09:00:00');
+  const EVENT_DATE = new Date('2026-08-15T09:00:00');
 
   const cdDays  = document.getElementById('cd-days');
   const cdHours = document.getElementById('cd-hours');
   const cdMins  = document.getElementById('cd-mins');
   const cdSecs  = document.getElementById('cd-secs');
+
+  if(!cdDays || !cdHours || !cdMins || !cdSecs) return; // countdown removed from page
 
   function pad(n){ return String(n).padStart(2,'0'); }
   function pad3(n){ return String(n).padStart(3,'0'); }
@@ -3163,7 +3253,7 @@ document.getElementById('enter-btn').addEventListener('click', ()=>{
 /* ============================================================
    CONTACT FORM (demo — no backend)
    ============================================================ */
-document.getElementById('contact-form').addEventListener('submit', function(e){
+document.getElementById('contact-form')?.addEventListener('submit', function(e){
   e.preventDefault();
   const btn = this.querySelector('button');
   const original = btn.textContent;
@@ -3776,12 +3866,14 @@ document.addEventListener('keydown', e => {
    ============================================================ */
 (function(){
   // *** EDIT THIS DATE to set the actual event date ***
-  const EVENT_DATE = new Date('2026-12-31T09:00:00');
+  const EVENT_DATE = new Date('2026-08-15T09:00:00');
 
   const cdDays  = document.getElementById('cd-days');
   const cdHours = document.getElementById('cd-hours');
   const cdMins  = document.getElementById('cd-mins');
   const cdSecs  = document.getElementById('cd-secs');
+
+  if(!cdDays || !cdHours || !cdMins || !cdSecs) return; // countdown removed from page
 
   function pad(n){ return String(n).padStart(2,'0'); }
   function pad3(n){ return String(n).padStart(3,'0'); }
@@ -3814,7 +3906,7 @@ document.addEventListener('keydown', e => {
 /* ============================================================
    CONTACT FORM (demo — no backend)
    ============================================================ */
-document.getElementById('contact-form').addEventListener('submit', function(e){
+document.getElementById('contact-form')?.addEventListener('submit', function(e){
   e.preventDefault();
   const btn = this.querySelector('button');
   const original = btn.textContent;
